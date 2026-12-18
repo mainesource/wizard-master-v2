@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+PROJECT_REVIEW.md
+SPEC.md
+CLAUDE.md
+.ruff_cache/
