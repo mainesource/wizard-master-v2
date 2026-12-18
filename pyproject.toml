@@ -1,7 +1,7 @@
 [project]
 name = "wizard-master-v2"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Zork-style text dungeon crawler with data-driven rooms, chained item puzzles, and a boss encounter"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
