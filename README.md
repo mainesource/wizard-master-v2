@@ -4,9 +4,12 @@ A Zork-style text dungeon crawler in Python. Explore a 3x3 grid of rooms
 plus an entrance hall, a dragon's lair, and an escape route — gather
 gear, solve chained puzzles, and try to survive the dungeon.
 
-The dungeon is data-driven: every room, exit, item, and lighting state
-lives in a plain dictionary in `rooms_data.py`, and the game logic builds
-the world from that data.
+The dungeon is data-driven: every room, exit, item, lighting state, and
+even the post-puzzle descriptions live in a plain dictionary in
+`rooms_data.py`, and the game logic builds the world from that data.
+Rooms react to being looted — descriptions change once you've taken what
+was there. `rooms.json` is a generated copy of the same data (see
+[SPEC.md](SPEC.md) for the plan to load from swappable sources).
 
 ## Requirements
 
@@ -35,14 +38,8 @@ python3 dungeon_v2.py
 
 - `dungeon_v2.py` — game loop: room descriptions, traps, boss encounter
 - `myDungeon.py` — `Dungeon` and `Room` classes that build the map from data
-- `player.py` — `Player`: position, inventory, item-taking rules
-- `rooms_data.py` — the dungeon itself as data (12 rooms, items, exits, lighting)
+- `player.py` — `Player`: inventory, item-taking rules, entry and lighting checks
+- `rooms_data.py` — the dungeon itself as data (12 rooms, items, exits, lighting, solved descriptions)
+- `rooms.json` — generated JSON copy of the room data (regenerate after editing `rooms_data.py`)
 - `utilities/utilities.py` — console helpers (screen clear)
 - `src/wizard_master_v2/` — uv scaffold package stub
-
-## Known issues
-
-- Reaching the escape route with the right gear prints the victory text
-  but doesn't end the game yet.
-- `take` with an unrecognized item name currently adds that name to the
-  inventory anyway.
