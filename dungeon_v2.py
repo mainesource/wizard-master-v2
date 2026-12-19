@@ -50,10 +50,11 @@ def main():
                     continue                
                 
                 room_to_enter = dungeon.dungeon_room[current_room.exits[direction]]
-                if hero.can_enter(room_to_enter.needs):                    
-                    current_room = dungeon.dungeon_room[current_room.exits[direction]]
-                    hero.light_room(current_room)                   
-                    clear()
+                if not hero.can_enter(room_to_enter.needs):
+                    continue                    
+                current_room = dungeon.dungeon_room[current_room.exits[direction]]
+                hero.light_room(current_room)                   
+                clear()
 
                 if current_room.name == 'room_5':
                     clear()
@@ -62,7 +63,9 @@ def main():
                     game_end(hero.is_alive)
                     
                 if current_room.name == 'BOSS':
-                    if "shield" not in hero.inventory and "sword" not in hero.inventory:
+                    if current_room.dragon_defeated:
+                        continue
+                    elif "shield" not in hero.inventory and "sword" not in hero.inventory:
                         clear()
                         print("The dragon regards you — and you have nothing to offer it but yourself. Unarmed, unshielded, you stand your ground as the cavern temperature spikes. The first breath of fire is hotter than anything you have ever known. There is no pain after the first moment. There is only light, and then nothing.")
                         hero.is_alive = False
@@ -78,11 +81,13 @@ def main():
                         hero.is_alive = False
                         game_end(hero.is_alive)
                     elif "shield" in hero.inventory and "sword" in hero.inventory:
-                        clear()
+                        clear()                        
                         print("You meet the dragon's fire behind the shield and walk through it — then you are inside its reach, before those vast wings can fold around you. The sword finds the soft place beneath the jaw, and the dragon recoils from a wound no blade has ever dealt. It stares at you, ember eyes dimming, and then the colossal shape collapses in an avalanche of scale and gold. The cavern falls silent. Mountains of treasure shift around you as one truth settles: the dungeon has met its match.")
-                        current_room.description = "Fill in description with dragon dead and was protecting a big tresure chest."
-
+                        current_room.solved_room()
+                        current_room.dragon_defeated = True
+                        
                 if current_room.name == 'EXIT':
+                    print(current_room.description)
                     time.sleep(2)
                     game_end(hero.is_alive)
                     
